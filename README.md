@@ -40,6 +40,15 @@ python3 tory/skills/break-replies/scripts/tory.py tory/examples/order_alert.json
 | LOOK | It may be fine or wrong, you decide. Also used when the warning goes through the service that broke |
 | FINE | Everything else went out as normal |
 
+## The report
+Tory writes a markdown report to read in the terminal. Add `--html report.html` and it also draws
+the run as one page you can show someone: it leads with how many breaks went unnoticed, says in
+plain words what each service did, and keeps the raw calls folded away at the bottom.
+
+Add `--save before.json` on the first run and `--before before.json` on the run after the fix, and
+the page puts the two side by side. Examples: [before](results/pages/order-alert-before.html),
+[after](results/pages/order-alert-after.html).
+
 ## What you need
 Python 3.9 or newer, and n8n either installed or in Docker. No Python packages. Tested with n8n 2.50.20.
 
@@ -68,7 +77,6 @@ Nine public templates, 276 breaks: 38 silent, 48 to look at, 105 loud, 9 caught.
 ## Who made this
 [Raghul Ganesh Babu](https://ciresiktha.com). The idea and direction are mine, the code was written with Claude. Tory is the younger sibling of [Mimo](https://mimo.ciresiktha.com). The name has nothing to do with politics.
 
-Add `--html report.html` and Tory also draws the run as one page you can show someone: what went unnoticed, in plain words, with the raw calls tucked away. Add `--save before.json` on the first run and `--before before.json` on the run after the fix, and the page puts the two side by side.
 
 The look, in one page: [assets/BRAND.md](assets/BRAND.md).
 
