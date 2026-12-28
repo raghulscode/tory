@@ -1,0 +1,24 @@
+{
+ "trigger": {
+  "body": {
+   "name": "Asha Rao",
+   "phone": "+1 555 010 0199",
+   "reason": "Leaking tap",
+   "urgent": true,
+   "preferred_time": "today",
+   "notes": ""
+  }
+ },
+ "alarms": [
+  "Email: request NOT saved"
+ ],
+ "replies": {
+  "Find earlier requests": [],
+  "Add to call-back list": {
+   "Request ID": "R-1"
+  },
+  "Email: urgent call-back": {
+   "id": "m1"
+  }
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "name": "Order alert",
+ "nodes": [
+  {
+   "id": "new-order",
+   "name": "New order",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "path": "orders",
+    "httpMethod": "POST"
+   },
+   "webhookId": "made-up"
+  },
+  {
+   "id": "get-customer",
+   "name": "Get customer",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    200,
+    0
+   ],
+   "parameters": {
+    "url": "=https://crm.example.com/customers/{{ $json.body.customer_id }}"
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "1",
+     "name": "CRM key"
+    }
+   }
+  },
+  {
+   "id": "tell-the-team",
+   "name": "Tell the team",
+   "type": "n8n-nodes-base.slack",
+   "typeVersion": 2.3,
+   "position": [
+    600,
+    0
+   ],
+   "parameters": {
+    "select": "channel",
+    "channelId": "C1",
+    "text": "=New order from {{ $json.name }}, email {{ $json.email }}"
+   },
+   "credentials": {
+    "slackApi": {
+     "id": "2",
+     "name": "Slack"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "New order": {
+   "main": [
+    [
+     {
+      "node": "Get customer",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get customer": {
+   "main": [
+    [
+     {
+      "node": "Tell the team",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {}
+}

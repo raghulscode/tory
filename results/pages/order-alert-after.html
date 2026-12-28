@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Break report: Order alert, fixed</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0}
+body{background:#FBF9F4;color:#14213D;font-family:Montserrat,"Helvetica Neue",Arial,sans-serif;
+ font-weight:500;font-size:15px;line-height:1.6;padding:28px}
+.page{max-width:800px;margin:0 auto}
+.forum{font-family:Forum,Georgia,"Times New Roman",serif;font-weight:400}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.65}
+.meta{font-size:12px;font-weight:600;opacity:.6}
+h1{font-size:46px;line-height:1.08;font-weight:400;margin-top:6px}
+h2{font-size:26px;font-weight:400;margin-bottom:22px}
+header{display:flex;gap:24px;align-items:flex-start}
+.tory{width:88px;height:88px;flex:none;margin-top:-8px}
+.line{font-size:30px;line-height:1.3;margin:36px 0 0}
+mark{background:#F5B69E;color:#14213D}
+hr{border:0;border-top:1px dashed rgba(20,33,61,.4);margin:36px 0}
+.counts{display:grid;grid-template-columns:repeat(5,1fr);gap:28px 20px}
+@media (max-width:640px){.counts{grid-template-columns:repeat(2,1fr)}}
+.counts svg{width:30px;height:30px;display:block;margin-bottom:10px}
+.n{font-size:40px;line-height:1}
+.counts .eyebrow{margin-top:4px}
+.note{display:flex;gap:12px;margin-top:28px;align-items:baseline}
+.note svg{width:15px;height:15px;flex:none;transform:translateY(2px)}
+.ba{display:flex;gap:72px}
+.ba .n{font-size:60px}
+.step{border-top:1px dashed rgba(20,33,61,.4);padding:26px 0;display:flex;gap:20px}
+.step svg{width:34px;height:34px;flex:none}
+.who{font-size:24px;line-height:1.1}
+.said{margin-top:18px}
+.said:first-of-type{margin-top:14px}
+.said svg{width:15px;height:15px;transform:translateY(2px);margin-right:8px}
+.fields{margin-top:8px;font-size:12px;font-weight:500;line-height:1.9}
+.fields b{font-weight:600}
+.quiet{opacity:.6}
+table{border-collapse:collapse;width:100%;font-size:12px;margin-top:20px}
+th,td{text-align:left;padding:8px 14px 8px 0;vertical-align:top;
+ border-bottom:1px dashed rgba(20,33,61,.4)}
+th{font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:11px;opacity:.65}
+details{margin-top:36px}
+summary{cursor:pointer;list-style:none;font-size:11px;font-weight:600;letter-spacing:.2em;
+ text-transform:uppercase;opacity:.65}
+summary::-webkit-details-marker{display:none}
+footer{margin-top:40px;font-size:12px;font-weight:500;opacity:.6;line-height:1.75}
+@media print{body{padding:0} details{display:none}}
+</style></head>
+<body><div class="page">
+<header><svg viewBox="0 0 1000 1000" class="tory" role="img" aria-label="Tory">
+<defs><filter id="ink" filterUnits="userSpaceOnUse" x="-20" y="-20" width="1040" height="1040">
+<feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="9" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency=".22 .7" numOctaves="2" seed="9" result="g"/>
+<feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -11 8.1" result="m"/>
+<feComposite in="d" in2="m" operator="in"/></filter></defs>
+<g filter="url(#ink)" transform="translate(0 150)">
+<path d="M262,500 C228,330 300,150 500,146 C704,142 782,330 742,500 C740,560 700,600 640,600
+ L360,600 C300,600 264,560 262,500Z" fill="#14213D"/>
+<g fill="#FBF9F4"><ellipse cx="372" cy="238" rx="30" ry="15" transform="rotate(-42 372 238)"/>
+<ellipse cx="418" cy="200" rx="13" ry="9" transform="rotate(-30 418 200)"/></g>
+<ellipse cx="408" cy="396" rx="72" ry="76" fill="#FBF9F4"/><circle cx="424" cy="408" r="36" fill="#14213D"/>
+<circle cx="437" cy="394" r="11" fill="#FBF9F4"/>
+<path d="M532,392 L676,356 C684,430 646,464 604,462 C562,460 536,430 532,392Z" fill="#FBF9F4"/>
+<circle cx="592" cy="412" r="30" fill="#14213D"/><circle cx="603" cy="401" r="9" fill="#FBF9F4"/>
+<path d="M324,300 C356,276 420,268 462,290" fill="none" stroke="#FBF9F4" stroke-width="13" stroke-linecap="round"/>
+<path d="M526,352 L686,312" fill="none" stroke="#FBF9F4" stroke-width="15" stroke-linecap="round"/>
+<g fill="#14213D"><path d="M486,104 L500,22 L516,104Z"/><path d="M402,116 L372,46 L430,104Z"/>
+<path d="M598,116 L630,46 L572,104Z"/></g>
+<path d="M300,575 C300,660 240,700 196,676" fill="none" stroke="#14213D" stroke-width="54" stroke-linecap="round"/>
+<path d="M420,590 C420,700 376,742 330,736" fill="none" stroke="#14213D" stroke-width="54" stroke-linecap="round"/>
+<path d="M580,590 C580,700 624,742 670,736" fill="none" stroke="#14213D" stroke-width="54" stroke-linecap="round"/>
+<path d="M700,575 C700,660 760,700 804,676" fill="none" stroke="#14213D" stroke-width="54" stroke-linecap="round"/>
+</g></svg><div><div class="eyebrow">Tory for n8n &middot; 28 December 2026</div>
+<h1 class="forum">Order alert, fixed</h1></div></header>
+<div class="line forum">None of the 12 breaks went unnoticed.</div>
+<hr><h2 class="forum">Before and after the fix</h2><div class="ba"><div><div class="n forum">3</div><div class="eyebrow">Unnoticed before</div></div><div><div class="n forum">0</div><div class="eyebrow">Unnoticed after</div></div></div>
+<hr><div class="counts"><div><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="15" fill="#F5B69E"/></svg><div class="n forum">0</div><div class="eyebrow">Nobody would have noticed</div></div><div><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="13" fill="none" stroke="#14213D" stroke-width="5"/></svg><div class="n forum">1</div><div class="eyebrow">A person has to decide</div></div><div><svg viewBox="0 0 52 52"><rect x="21" y="9" width="10" height="22" rx="5" fill="#14213D"/><circle cx="26" cy="40" r="5.5" fill="#14213D"/></svg><div class="n forum">3</div><div class="eyebrow">n8n marked the run failed</div></div><div><svg viewBox="0 0 52 52"><path d="M14,27 L23,36 L40,16" fill="none" stroke="#14213D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="n forum">6</div><div class="eyebrow">An alarm went off</div></div><div><svg viewBox="0 0 52 52"><rect x="12" y="23" width="28" height="6" rx="3" fill="#14213D"/></svg><div class="n forum">2</div><div class="eyebrow">Went out as normal</div></div></div><div class="note"><svg viewBox="0 0 52 52"><rect x="21" y="9" width="10" height="22" rx="5" fill="#14213D"/><circle cx="26" cy="40" r="5.5" fill="#14213D"/></svg><div>No error workflow is set, so the loud failures reach nobody either, unless someone opens n8n.</div></div>
+<hr><h2 class="forum">Service by service</h2>
+<div class="step"><svg viewBox="0 0 52 52"><path d="M14,27 L23,36 L40,16" fill="none" stroke="#14213D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="who forum">Get customer</div><div class="meta">0 of 6 went unnoticed</div><div class="said"><svg viewBox="0 0 52 52"><path d="M14,27 L23,36 L40,16" fill="none" stroke="#14213D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>The workflow noticed and used &#x27;Warn the team&#x27;.<div class="meta" style="margin-top:6px">When it error 500, rate limit, empty reply, wrong shape, error in 200</div></div><div class="said"><svg viewBox="0 0 52 52"><path d="M14,27 L23,36 L40,16" fill="none" stroke="#14213D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>The workflow noticed and used &#x27;Warn the team&#x27;. Also: &#x27;Get customer&#x27; was asked again after the late answer. Harmless if it only reads. If it writes, it may now be done twice.<div class="meta" style="margin-top:6px">When it timeout</div></div></div></div><div class="step"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="13" fill="none" stroke="#14213D" stroke-width="5"/></svg><div><div class="who forum">Tell the team</div><div class="meta">0 of 6 went unnoticed</div><div class="said"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="13" fill="none" stroke="#14213D" stroke-width="5"/></svg>&#x27;Tell the team&#x27; answered with an error inside a normal reply, and nothing checked it. Matters if the real service reports errors this way.<div class="meta" style="margin-top:6px">When it error in 200</div></div><div class="said"><svg viewBox="0 0 52 52"><rect x="21" y="9" width="10" height="22" rx="5" fill="#14213D"/><circle cx="26" cy="40" r="5.5" fill="#14213D"/></svg>n8n stopped and marked the run as failed.<div class="meta" style="margin-top:6px">When it error 500, rate limit, timeout</div></div><div class="said"><svg viewBox="0 0 52 52"><rect x="12" y="23" width="28" height="6" rx="3" fill="#14213D"/></svg>Everything else went out as normal.<div class="meta" style="margin-top:6px">When it empty reply, wrong shape</div></div></div></div><div class="note" style="margin-top:26px"><div class="quiet">Never reached on a good day, so never broken: Warn the team.</div></div>
+<details><summary>Every break, one by one</summary>
+<table><tr><th>Service</th><th>Its reply</th><th>Verdict</th><th>What happened</th></tr>
+<tr><td>Get customer</td><td>error 500</td><td>CAUGHT</td><td>The workflow noticed and used &#x27;Warn the team&#x27;.</td></tr><tr><td>Get customer</td><td>rate limit</td><td>CAUGHT</td><td>The workflow noticed and used &#x27;Warn the team&#x27;.</td></tr><tr><td>Get customer</td><td>timeout</td><td>CAUGHT</td><td>The workflow noticed and used &#x27;Warn the team&#x27;. Also: &#x27;Get customer&#x27; was asked again after the late answer. Harmless if it only reads. If it writes, it may now be done twice.</td></tr><tr><td>Get customer</td><td>empty reply</td><td>CAUGHT</td><td>The workflow noticed and used &#x27;Warn the team&#x27;.</td></tr><tr><td>Get customer</td><td>wrong shape</td><td>CAUGHT</td><td>The workflow noticed and used &#x27;Warn the team&#x27;.</td></tr><tr><td>Get customer</td><td>error in 200</td><td>CAUGHT</td><td>The workflow noticed and used &#x27;Warn the team&#x27;.</td></tr><tr><td>Tell the team</td><td>error 500</td><td>LOUD</td><td>n8n stopped and marked the run as failed.</td></tr><tr><td>Tell the team</td><td>rate limit</td><td>LOUD</td><td>n8n stopped and marked the run as failed.</td></tr><tr><td>Tell the team</td><td>timeout</td><td>LOUD</td><td>n8n stopped and marked the run as failed.</td></tr><tr><td>Tell the team</td><td>empty reply</td><td>FINE</td><td>Everything else went out as normal.</td></tr><tr><td>Tell the team</td><td>wrong shape</td><td>FINE</td><td>Everything else went out as normal.</td></tr><tr><td>Tell the team</td><td>error in 200</td><td>LOOK</td><td>&#x27;Tell the team&#x27; answered with an error inside a normal reply, and nothing checked it. Matters if the real service reports errors this way.</td></tr></table></details>
+<footer>Local copy, made up data, every service replaced by a fake one that answers badly.
+Six bad replies each. A real service may refuse a bad request where a fake one accepts it, which
+turns some of these from silent into loud.</footer>
+</div></body></html>

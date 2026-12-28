@@ -1,0 +1,33 @@
+{
+ "trigger_name": "On form submission",
+ "trigger": {
+  "First Name": "Asha",
+  "Last Name": "Rao",
+  "Email": "asha@example.com",
+  "Budget": "1000+",
+  "Message": "New site please"
+ },
+ "replies": {
+  "Google Sheets": {
+   "First Name": "Asha",
+   "Last Name": "Rao",
+   "Email": "asha@example.com",
+   "Budget": "1000+",
+   "Message": "New site please"
+  },
+  "Gmail1": {
+   "id": "m1",
+   "threadId": "t1",
+   "labelIds": [
+    "SENT"
+   ]
+  },
+  "Gmail3": {
+   "id": "m1",
+   "threadId": "t1",
+   "labelIds": [
+    "SENT"
+   ]
+  }
+ }
+}

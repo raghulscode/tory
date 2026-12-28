@@ -1,0 +1,30 @@
+{
+ "trigger": {
+  "Client Name": "Asha Rao",
+  "Company Name": "Rao Foods",
+  "Email": "asha@example.com",
+  "Phone Number": "555 0100",
+  "Project Details": "Website"
+ },
+ "replies": {
+  "Read Client Sheet": [],
+  "Append Client to Sheets": {
+   "Email": "asha@example.com"
+  },
+  "Create Client Folder in Drive": {
+   "id": "F1",
+   "name": "Rao Foods"
+  },
+  "Share Folder with Client": {
+   "id": "P1",
+   "role": "reader"
+  },
+  "Create Client Notion Page": {
+   "id": "N1",
+   "url": "https://notion.example/N1"
+  },
+  "Send Welcome Email": {
+   "id": "m1"
+  }
+ }
+}

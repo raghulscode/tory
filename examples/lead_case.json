@@ -1,0 +1,12 @@
+{
+ "trigger": {
+  "body": {
+   "email": "asha@bigco.example"
+  }
+ },
+ "replies": {
+  "Look up company": {
+   "employees": 900
+  }
+ }
+}

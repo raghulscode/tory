@@ -1,0 +1,10 @@
+{
+  "name": "tory",
+  "version": "0.5.0",
+  "description": "Runs a safe local copy of an n8n workflow against fake services that answer badly, shows which failures nobody would notice, then helps fix them and proves the fix.",
+  "author": {
+    "name": "Raghul Ganesh Babu",
+    "url": "https://ciresiktha.com"
+  },
+  "license": "MIT"
+}

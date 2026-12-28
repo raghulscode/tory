@@ -1,0 +1,24 @@
+{
+ "trigger": {},
+ "replies": {
+  "Read all quotes": [
+   {
+    "quote_id": "Q1",
+    "status": "open",
+    "sent_date": "<today-3>",
+    "customer_name": "Asha",
+    "customer_email": "asha@example.com",
+    "quote_amount": "$400",
+    "followup_1": "",
+    "followup_2": "",
+    "followup_3": ""
+   }
+  ],
+  "Send the follow-up email": {
+   "id": "m1"
+  },
+  "Stamp the sheet (sent)": {
+   "quote_id": "Q1"
+  }
+ }
+}

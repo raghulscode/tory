@@ -1,0 +1,24 @@
+{
+ "trigger_name": "Schedule Trigger",
+ "trigger": {},
+ "replies": {
+  "Google Sheets1": [
+   {
+    "First Name": "Asha",
+    "Last Name": "Rao",
+    "Email": "asha@example.com",
+    "Budget": "1000+",
+    "Message": "New site please",
+    "Budget ": "1000+",
+    "Called": false,
+    "row_number": 2
+   }
+  ],
+  "Google Sheets2": {
+   "success": true
+  },
+  "Gmail4": {
+   "id": "m1"
+  }
+ }
+}

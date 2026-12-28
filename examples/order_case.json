@@ -1,0 +1,14 @@
+{
+ "trigger": {
+  "body": {
+   "order_id": "A17",
+   "customer_id": "42"
+  }
+ },
+ "replies": {
+  "Get customer": {
+   "name": "Asha Rao",
+   "email": "asha@example.com"
+  }
+ }
+}

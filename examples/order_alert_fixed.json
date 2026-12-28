@@ -1,0 +1,179 @@
+{
+ "name": "Order alert, fixed",
+ "nodes": [
+  {
+   "id": "new-order",
+   "name": "New order",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "path": "orders",
+    "httpMethod": "POST"
+   },
+   "webhookId": "made-up"
+  },
+  {
+   "id": "get-customer",
+   "name": "Get customer",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    200,
+    0
+   ],
+   "parameters": {
+    "url": "=https://crm.example.com/customers/{{ $json.body.customer_id }}"
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "1",
+     "name": "CRM key"
+    }
+   },
+   "onError": "continueErrorOutput",
+   "retryOnFail": true,
+   "maxTries": 2,
+   "waitBetweenTries": 1000
+  },
+  {
+   "id": "is-it-a-real-customer",
+   "name": "Is it a real customer",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    400,
+    0
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "id": "0",
+       "leftValue": "={{ $json.name }}",
+       "rightValue": "",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      },
+      {
+       "id": "1",
+       "leftValue": "={{ $json.email }}",
+       "rightValue": "",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      }
+     ]
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "tell-the-team",
+   "name": "Tell the team",
+   "type": "n8n-nodes-base.slack",
+   "typeVersion": 2.3,
+   "position": [
+    600,
+    0
+   ],
+   "parameters": {
+    "select": "channel",
+    "channelId": "C1",
+    "text": "=New order from {{ $json.name }}, email {{ $json.email }}"
+   },
+   "credentials": {
+    "slackApi": {
+     "id": "2",
+     "name": "Slack"
+    }
+   }
+  },
+  {
+   "id": "warn-the-team",
+   "name": "Warn the team",
+   "type": "n8n-nodes-base.slack",
+   "typeVersion": 2.3,
+   "position": [
+    600,
+    0
+   ],
+   "parameters": {
+    "select": "channel",
+    "channelId": "C1",
+    "text": "=Could not read the customer for order {{ $('New order').first().json.body.order_id }}. Check it by hand."
+   },
+   "credentials": {
+    "slackApi": {
+     "id": "2",
+     "name": "Slack"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "New order": {
+   "main": [
+    [
+     {
+      "node": "Get customer",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get customer": {
+   "main": [
+    [
+     {
+      "node": "Is it a real customer",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Warn the team",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Is it a real customer": {
+   "main": [
+    [
+     {
+      "node": "Tell the team",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Warn the team",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {}
+}

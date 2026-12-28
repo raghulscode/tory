@@ -1,0 +1,31 @@
+{
+ "trigger": {},
+ "replies": {
+  "Fetch Contacts from GoHighLevel": [
+   {
+    "id": "c1",
+    "contactName": "Asha Rao",
+    "firstName": "Asha",
+    "lastName": "Rao",
+    "email": "asha@example.com",
+    "companyName": "Rao Foods",
+    "customFields": [
+     {
+      "id": "YOUR_CONTRACT_END_DATE_FIELD_ID",
+      "value": "<today+5>"
+     },
+     {
+      "id": "YOUR_ACCOUNT_MANAGER_FIELD_ID",
+      "value": "Raj"
+     }
+    ]
+   }
+  ],
+  "Send Renewal Email via Gmail": {
+   "id": "m1"
+  },
+  "Send Slack Alert to Team": {
+   "ok": true
+  }
+ }
+}

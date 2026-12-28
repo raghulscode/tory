@@ -1,0 +1,118 @@
+{
+ "name": "Lead scoring",
+ "nodes": [
+  {
+   "id": "form-sent",
+   "name": "Form sent",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "path": "form",
+    "httpMethod": "POST"
+   }
+  },
+  {
+   "id": "look-up-company",
+   "name": "Look up company",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    200,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://enrich.example.com/v1",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ domain: $json.body.email.split(\"@\")[1] }) }}"
+   },
+   "onError": "continueRegularOutput",
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "9",
+     "name": "SECRETKEY"
+    }
+   }
+  },
+  {
+   "id": "score",
+   "name": "Score",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    400,
+    0
+   ],
+   "parameters": {
+    "jsCode": "const size = $input.first().json.employees;\nreturn [{ json: { email: $('Form sent').first().json.body.email, tier: size > 50 ? 'big' : 'small' } }];"
+   }
+  },
+  {
+   "id": "save-to-sheet",
+   "name": "Save to sheet",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.5,
+   "position": [
+    600,
+    0
+   ],
+   "parameters": {
+    "operation": "append",
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "Email": "={{ $json.email }}",
+      "Tier": "={{ $json.tier }}"
+     }
+    }
+   },
+   "credentials": {
+    "googleSheetsOAuth2Api": {
+     "id": "3",
+     "name": "Sheets"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Form sent": {
+   "main": [
+    [
+     {
+      "node": "Look up company",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Look up company": {
+   "main": [
+    [
+     {
+      "node": "Score",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Score": {
+   "main": [
+    [
+     {
+      "node": "Save to sheet",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {}
+}

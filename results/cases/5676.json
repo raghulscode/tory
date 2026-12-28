@@ -1,0 +1,14 @@
+{
+ "trigger": {
+  "email": "asha@example.com",
+  "customerName": "Asha Rao"
+ },
+ "alarms": [
+  "Send Validation Error Alert"
+ ],
+ "replies": {
+  "Create HubSpot Contact": {
+   "vid": 101
+  }
+ }
+}

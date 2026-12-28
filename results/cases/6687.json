@@ -1,0 +1,19 @@
+{
+ "trigger_name": "Facebook Lead Ad",
+ "trigger": {
+  "full_name": "Asha Rao",
+  "email": "asha@example.com",
+  "phone_number": "5550100",
+  "leadgen_id": "L1"
+ },
+ "replies": {
+  "Log Lead to Google Sheets": {
+   "LeadID": "L1",
+   "CRM_Status": "Processing"
+  },
+  "Create Lead in Salesforce": {
+   "id": "00Q1",
+   "success": true
+  }
+ }
+}

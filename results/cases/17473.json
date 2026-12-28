@@ -1,0 +1,42 @@
+{
+ "trigger": {
+  "body": {
+   "firstName": "Asha",
+   "lastName": "Rao",
+   "email": "asha@example.com",
+   "company": "Rao Foods",
+   "phone": "555 0100",
+   "services": [
+    "Audit"
+   ],
+   "bizSize": "10",
+   "description": "Help with ops",
+   "referral": "Friend",
+   "submittedAt": "2026-12-28"
+  }
+ },
+ "alarms": [
+  "Slack — Error Alert"
+ ],
+ "replies": {
+  "Google Sheets — Log Client Details": {
+   "email": "asha@example.com",
+   "fullName": "Asha Rao",
+   "firstName": "Asha",
+   "company": "Rao Foods"
+  },
+  "Gmail — Send Welcome Email": {
+   "id": "m1"
+  },
+  "Google Calendar — Create Welcome Call": {
+   "id": "e1",
+   "htmlLink": "https://calendar.example/e1"
+  },
+  "Slack — Post to #clients Channel": {
+   "ok": true
+  },
+  "Gmail — Send 30-Day Survey": {
+   "id": "m2"
+  }
+ }
+}
